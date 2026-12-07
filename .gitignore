@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+
+# fitted references (derived from datasets with their own licences)
+reference_cache/
+*.p
+
+# local checkouts, downloads and run outputs
+third_party/
+data/
+outputs/
