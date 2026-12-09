@@ -21,39 +21,81 @@ Sorted by relaxed Validity3D. Strain is in kcal/mol. Pairs read *as generated / 
 | SeFMol | 100 | 9829 | 3.7 / 68.9 | 1473.1 / 20.3 | 96.7 / 98.1 | 99.9 | 0.637 | 4.53 | 0.912 |
 | Pocket2Mol | 100 | 9831 | 2.3 / 68.8 | 162.3 / 7.4 | 82.5 / 99.2 | 100.0 | 0.577 | 3.19 | 0.897 |
 | PocketVE | 100 | 9455 | 6.9 / 64.2 | 131.8 / 16.1 | 96.9 / 99.5 | 99.9 | 0.630 | 3.48 | 0.899 |
+| PMDM | 100 | 9924 | 25.1 / 63.1 | 127.8 / 22.2 | 62.8 / 89.1 | 99.0 | 0.566 | 4.47 | 0.925 |
 | TAGMol | 100 | 9203 | 3.6 / 62.7 | 491.6 / 23.9 | 96.1 / 97.6 | 99.8 | 0.558 | 4.89 | 0.916 |
 | AliDiff | 100 | 9232 | 2.3 / 59.6 | 1676.8 / 31.2 | 93.5 / 96.5 | 99.9 | 0.496 | 4.89 | 0.913 |
+| MolSnapper-100 | 100 | 10000 | 5.8 / 59.6 | 270.9 / 18.1 | 94.5 / 97.3 | 98.9 | 0.419 | 3.79 | 0.875 |
+| KGDiff | 100 | 8813 | 5.0 / 58.4 | 4166.1 / 30.1 | 99.2 / 98.0 | 99.8 | 0.507 | 5.15 | 0.919 |
 | IPDiff | 100 | 9010 | 3.7 / 58.2 | 1598.9 / 29.2 | 87.7 / 94.8 | 99.7 | 0.511 | 4.66 | 0.916 |
 | TargetDiff | 100 | 9036 | 3.4 / 55.8 | 375.5 / 27.5 | 87.6 / 95.9 | 99.8 | 0.475 | 4.76 | 0.914 |
 | BindDM | 100 | 9155 | 2.3 / 55.5 | 1906.7 / 28.9 | 89.4 / 94.9 | 99.9 | 0.501 | 4.76 | 0.918 |
+| MolSnapper | 73 | 7300 | 3.6 / 55.3 | 313.3 / 20.6 | 94.8 / 97.0 | 98.6 | 0.377 | 4.12 | 0.876 |
 | PocketXMol | 100 | 7561 | 3.1 / 54.9 | 93.1 / 12.2 | 97.3 / 98.5 | 98.7 | 0.518 | 2.91 | 0.877 |
+| DiffSBDD | 100 | 10000 | 2.1 / 50.2 | 522.1 / 31.8 | 70.7 / 87.3 | 99.5 | 0.467 | 4.83 | 0.919 |
 | PAFlow | 100 | 8113 | 1.9 / 49.5 | 3201.7 / 33.9 | 98.2 / 89.1 | 92.0 | 0.494 | 4.86 | 0.910 |
+| AutoFragDiff | 100 | 9545 | 2.9 / 49.0 | 366.1 / 33.4 | 68.8 / 90.1 | 99.5 | 0.454 | 4.49 | 0.917 |
 | DecompDiff | 99 | 7196 | 1.1 / 44.4 | 348.1 / 31.2 | 79.8 / 92.7 | 94.8 | 0.432 | 4.59 | 0.905 |
 
 Full values are in [`results/summary.csv`](results/summary.csv) and
 [`results/per_pocket/`](results/per_pocket/). Read the table with these in mind:
 
 - **Sample sets differ in how they were filtered.** PocketXMol's set has 10,000 records, of which
-  7,561 are readable, connected molecules. The other sets contain only such molecules already.
+  7,561 are readable, connected molecules. AutoFragDiff's has 9,911 records and 9,545 such
+  molecules. The other sets contain only, or almost only, such molecules already, so their failed
+  generations do not show up here.
+- **Two models use more of the native ligand than the pocket location.** MolSnapper is conditioned
+  on its pharmacophore points and keeps only molecules that satisfy at least half of them.
+  AutoFragDiff's sampling script takes molecule sizes from the space around the native ligand and
+  starts from a pocket atom next to it. Their rows are not like-for-like comparisons.
+- **MolSnapper has two rows.** `MolSnapper` is the 73 pockets its authors evaluate;
+  `MolSnapper-100` adds the other 27. The native ligands of those 27 are mostly smaller, and the
+  molecules generated there score higher (relaxed Validity3D 71.2% against 55.3%), so do not read
+  the gap between the two rows as an improvement of the model.
+- **MolSnapper was not trained on CrossDocked2020.** It conditions MolDiff, which was trained on
+  GEOM-Drug.
 - **PAFlow's sample set** has many conformers with atoms almost on top of each other, which is why
   its relaxation fails more often. We have not yet established whether this comes from the model or
   from how the set was produced.
-- **Relaxed values cover 99 pockets.** The receptor of `TRAR_RHIRD` (1l3l) contains selenium,
+- **Relaxed values leave out one pocket.** The receptor of `TRAR_RHIRD` (1l3l) contains selenium,
   which MMFF94s has no parameters for, so nothing is relaxed there.
 
 ## Models
 
 | Model | Also in the review's benchmark |
 |---|---|
-| TargetDiff, DecompDiff, IPDiff | yes |
+| TargetDiff, DecompDiff, IPDiff, DiffSBDD, KGDiff, PMDM, MolSnapper, AutoFragDiff | yes |
 | AR, Pocket2Mol, TAGMol, BindDM, AliDiff, SeFMol, PAFlow, PocketXMol, PocketVE | no |
 
 Each model has up to 100 molecules per pocket. AR covers 97 pockets and DecompDiff 99.
-PocketVE is our own follow-up method. Where each sample set came from, and the samples
-themselves, are still to be documented and released.
+PocketVE is our own follow-up method.
 
-Not yet included: DiffSBDD, KGDiff, PMDM, MolSnapper, AutoFragDiff and DecompOpt from the review,
-and Vina scores.
+Three sets are the molecules the authors released for the CrossDocked2020 test set:
+
+| Model | Source | Which set |
+|---|---|---|
+| DiffSBDD | [Zenodo 8239058](https://zenodo.org/records/8239058) (CC BY 4.0) | `crossdocked_fullatom_cond` |
+| KGDiff | [Zenodo 8419944](https://zenodo.org/records/8419944) (CC BY 4.0) | `benchmark.zip`, `our_vina_score_docked.pt` |
+| PMDM | [Zenodo 10630921](https://zenodo.org/records/10630921) (CC BY 4.0) | `Results.zip`, generated (not docked) SDF files |
+
+We sampled MolSnapper ourselves with [the authors' code](https://github.com/oxpig/MolSnapper) (commit
+`8b055ab`) and the weights in its repository: `scripts/sample.py` with `--num_pharma_atoms 20
+--clash_rate 0.1`, batch size 64, seed 2023, 100 molecules per pocket. The authors' script samples 73 of
+the 100 test pockets, listed in `data/crossdocked/filetered_uuid.json`:
+[their paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC12076506/) keeps the complexes whose native
+ligand passes all PoseBusters tests and makes more than three hydrogen bonds. For `MolSnapper-100`
+we sampled the other 27 with the same settings by listing them in that file; the pocket with the
+largest native ligand (57 heavy atoms) ran out of GPU memory and was sampled with batch size 32.
+
+We also sampled AutoFragDiff, with [the authors' code](https://github.com/keiserlab/autofragdiff)
+(commit `84f0885`) and [released weights](https://drive.google.com/drive/folders/1DQwIfibHIoFPGJP6aHBGiYRp87bCZFA0):
+100 attempts per pocket on 10 Å pockets, seeded by pocket index, with a copy of
+`sample_crossdock_mols.py` fixed to run (broken imports removed). Five large pockets did not fit
+in one batch of 100 and were sampled in smaller batches.
+
+Where the other sample sets came from, and the samples themselves, are still to be documented and
+released.
+
+Not yet included: Vina scores. DecompOpt from the review is left out: we found no released samples, and generating them takes thousands of GPU-hours.
 
 ## Metrics
 
