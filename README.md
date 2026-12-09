@@ -9,7 +9,8 @@ Every molecule is scored with [GenBench3D](https://github.com/bbaillif/genbench3
 generated, and after relaxation inside the pocket. **Work in progress.**
 
 The numbers here are newly computed with a current GenBench3D, more pockets and more models.
-They are not a reproduction of the tables in the review and should not be compared with them.
+They are not a reproduction of Table 2 of the review and differ from it, for the reasons listed
+[below](#why-these-numbers-differ-from-the-review).
 
 ## Results
 
@@ -64,6 +65,45 @@ Full values are in [`results/summary.csv`](results/summary.csv) and
   from how the set was produced.
 - **Relaxed values leave out one pocket.** The receptor of `TRAR_RHIRD` (1l3l) contains selenium,
   which MMFF94s has no parameters for, so nothing is relaxed there.
+
+## Why these numbers differ from the review
+
+Table 2 of the review gives Validity3D, strain, QED, SA and Vina scores for nine target-aware models,
+sampled 1000 molecules each for five test pockets (2Z3H, 2PQW, 5L1V, 2E24 and 4PXZ, which are test
+indices 0, 15, 30, 45 and 60 in [`config/crossdocked_test_ligands.txt`](config/crossdocked_test_ligands.txt)).
+Its sample files and scripts were not kept, so it cannot be rerun, and the values here differ for
+four reasons.
+
+1. **Five pockets against a hundred.** A mean over five pockets is noisy: for the eight models the
+   two tables share, the mean of five randomly drawn pockets has a standard deviation of 6 to 9
+   points of relaxed Validity3D. The five pockets are also harder than the average one: on them,
+   seven of the eight models score lower here than over 100 pockets (the exception is MolSnapper).
+   For DecompDiff, TargetDiff, IPDiff, DiffSBDD, KGDiff and AutoFragDiff, our relaxed Validity3D on
+   those five pockets is 35.9 to 50.5% (review: 40.2 to 47.0%) and 44.4 to 58.4% over 100 pockets;
+   the raw values are 0.0 to 3.0% on the five pockets (review: 0.2 to 2.4%). The order of the models
+   is not stable either: DecompDiff is first of these six in the review and last here.
+2. **A different GenBench3D configuration.** The review used GenBench3D as it was before its
+   April 2025 changes, and we reconstructed its settings as closely as we could: the minimized
+   LigBoundConf read without hydrogens, generalized patterns on, at least 50 values per pattern,
+   relaxation inside the pocket. Applied to the released DecompOpt samples for the five pockets,
+   this reproduces the review's DecompOpt row (Validity3D 0.0 / 35.2%, strain 518.9 / 42.2, against
+   0.0 / 36.2% and 518.6 / 42.4). This repository uses the current version, with hydrogens added
+   and generalized patterns off (see [Metrics](#metrics)). These choices decide how many bonds
+   are checked at all: on one pocket's molecules the same samples scored between 0% and 64% relaxed
+   Validity3D depending on them, so Validity3D values from different settings cannot be compared.
+   Strain is less affected: the relaxed values here (20 to 34 kcal/mol for these eight models) and
+   in the review (19 to 45) are of the same order.
+3. **Different samples.** Where authors released molecules, we use those, and the other sets were
+   sampled again, so the molecules are not the review's. The largest differences are PMDM, whose
+   Validity3D fell after relaxation in the review (6.2 to 2.9%) and rises here (25.1 to 63.1%, and 60.1%
+   on the five pockets), and MolSnapper, 37.1% relaxed in the review and 68.6% here on the same five
+   pockets. We do not know why; the review's PMDM also has a much higher SA score (7.29 against
+   4.47 here), which suggests a different set of molecules.
+4. **Not covered here.** Vina scores are not computed yet, and DecompOpt is left out
+   (see [Models](#models)).
+
+Use the numbers in this repository for comparing models with each other under one fixed protocol,
+not for checking the review's table.
 
 ## Models
 
