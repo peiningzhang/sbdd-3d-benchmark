@@ -18,6 +18,7 @@ Sorted by relaxed Validity3D. Strain is in kcal/mol. Pairs read *as generated / 
 | Model | Pockets | Molecules | Validity3D (%) | Strain | Clash-free (%) | Relaxation succeeded (%) | QED | SA | Diversity |
 |---|---|---|---|---|---|---|---|---|---|
 | AR | 97 | 9295 | 3.4 / 73.7 | 360.5 / 14.8 | 96.2 / 99.3 | 99.9 | 0.512 | 4.36 | 0.871 |
+| MolJO | 100 | 9734 | 9.9 / 71.1 | 107.3 / 11.4 | 97.7 / 98.1 | 98.6 | 0.559 | 2.97 | 0.891 |
 | SeFMol | 100 | 9829 | 3.7 / 68.9 | 1473.1 / 20.3 | 96.7 / 98.1 | 99.9 | 0.637 | 4.53 | 0.912 |
 | Pocket2Mol | 100 | 9831 | 2.3 / 68.8 | 162.3 / 7.4 | 82.5 / 99.2 | 100.0 | 0.577 | 3.19 | 0.897 |
 | PocketVE | 100 | 9455 | 6.9 / 64.2 | 131.8 / 16.1 | 96.9 / 99.5 | 99.9 | 0.630 | 3.48 | 0.899 |
@@ -27,6 +28,7 @@ Sorted by relaxed Validity3D. Strain is in kcal/mol. Pairs read *as generated / 
 | MolSnapper-100 | 100 | 10000 | 5.8 / 59.6 | 270.9 / 18.1 | 94.5 / 97.3 | 98.9 | 0.419 | 3.79 | 0.875 |
 | KGDiff | 100 | 8813 | 5.0 / 58.4 | 4166.1 / 30.1 | 99.2 / 98.0 | 99.8 | 0.507 | 5.15 | 0.919 |
 | IPDiff | 100 | 9010 | 3.7 / 58.2 | 1598.9 / 29.2 | 87.7 / 94.8 | 99.7 | 0.511 | 4.66 | 0.916 |
+| MolCRAFT | 100 | 9667 | 10.7 / 56.1 | 108.6 / 16.8 | 97.3 / 99.4 | 100.0 | 0.497 | 3.87 | 0.900 |
 | TargetDiff | 100 | 9036 | 3.4 / 55.8 | 375.5 / 27.5 | 87.6 / 95.9 | 99.8 | 0.475 | 4.76 | 0.914 |
 | BindDM | 100 | 9155 | 2.3 / 55.5 | 1906.7 / 28.9 | 89.4 / 94.9 | 99.9 | 0.501 | 4.76 | 0.918 |
 | MolSnapper | 73 | 7300 | 3.6 / 55.3 | 313.3 / 20.6 | 94.8 / 97.0 | 98.6 | 0.377 | 4.12 | 0.876 |
@@ -34,7 +36,11 @@ Sorted by relaxed Validity3D. Strain is in kcal/mol. Pairs read *as generated / 
 | DiffSBDD | 100 | 10000 | 2.1 / 50.2 | 522.1 / 31.8 | 70.7 / 87.3 | 99.5 | 0.467 | 4.83 | 0.919 |
 | PAFlow | 100 | 8113 | 1.9 / 49.5 | 3201.7 / 33.9 | 98.2 / 89.1 | 92.0 | 0.494 | 4.86 | 0.910 |
 | AutoFragDiff | 100 | 9545 | 2.9 / 49.0 | 366.1 / 33.4 | 68.8 / 90.1 | 99.5 | 0.454 | 4.49 | 0.917 |
+| ResGen | 99 | 9895 | 1.4 / 47.7 | 146.5 / 25.0 | 21.4 / 70.9 | 99.9 | 0.592 | 2.88 | 0.882 |
 | DecompDiff | 99 | 7196 | 1.1 / 44.4 | 348.1 / 31.2 | 79.8 / 92.7 | 94.8 | 0.432 | 4.59 | 0.905 |
+
+The generated molecules and their relaxed conformers (all models in the table) are in the
+Hugging Face dataset [peiningzhang/sbdd-3d-benchmark](https://huggingface.co/datasets/peiningzhang/sbdd-3d-benchmark).
 
 Full values are in [`results/summary.csv`](results/summary.csv) and
 [`results/per_pocket/`](results/per_pocket/). Read the table with these in mind:
@@ -64,9 +70,11 @@ Full values are in [`results/summary.csv`](results/summary.csv) and
 | Model | Also in the review's benchmark |
 |---|---|
 | TargetDiff, DecompDiff, IPDiff, DiffSBDD, KGDiff, PMDM, MolSnapper, AutoFragDiff | yes |
-| AR, Pocket2Mol, TAGMol, BindDM, AliDiff, SeFMol, PAFlow, PocketXMol, PocketVE | no |
+| AR, Pocket2Mol, TAGMol, BindDM, AliDiff, SeFMol, PAFlow, PocketXMol, PocketVE, MolCRAFT, MolJO, ResGen | no |
 
-Each model has up to 100 molecules per pocket. AR covers 97 pockets and DecompDiff 99.
+Each model has up to 100 molecules per pocket. AR covers 97 pockets, DecompDiff 99 and ResGen 99
+(`TIAM1_HUMAN_840_931_0_4gvd` is missing from its set). ResGen's set has 95 to 191 molecules per
+pocket; we use the first 100.
 PocketVE is our own follow-up method.
 
 Three sets are the molecules the authors released for the CrossDocked2020 test set:
@@ -92,8 +100,22 @@ We also sampled AutoFragDiff, with [the authors' code](https://github.com/keiser
 `sample_crossdock_mols.py` fixed to run. Five large pockets did not fit in one batch of 100 and
 were sampled in smaller batches. The scripts for both models are in [`sampling/`](sampling/).
 
-Where the other sample sets came from, and the samples themselves, are still to be documented and
-released.
+The other sets are files that their authors or a benchmark released, or our own runs:
+
+| Model | Source |
+|---|---|
+| TargetDiff | `targetdiff_vina_docked.pt` in the Google Drive folder linked from the [TargetDiff README](https://github.com/guanjq/targetdiff) |
+| AliDiff | the sampling-results Google Drive folder linked from the [AliDiff README](https://github.com/MinkaiXu/AliDiff) |
+| AR, Pocket2Mol, DecompDiff, IPDiff, BindDM, MolCRAFT, MolJO | `<model>_vina_docked_pose_checked.pt` in the sample folder of the [MolPilot](https://huggingface.co/GenSI/MolPilot) release ([Google Drive](https://drive.google.com/drive/folders/1A3Mthm9ksbfUnMCe5T2noGsiEV1RfChH)); MolJO's file is `moljo_vina_sa_...`. The IPDiff file is not the one in SeFMol's archive. |
+| SeFMol, ResGen | `eval_results.tar.gz` of [SeFMol's Zenodo record](https://zenodo.org/records/17790890) (CC BY 4.0). The AR, Pocket2Mol and DecompDiff files in it are byte-identical to the MolPilot ones. |
+| PAFlow | `PAFlow_results.pt`, the name of the file the [PAFlow README](https://github.com/CMACH508/PAFlow) points to; not yet compared with that copy |
+| PocketXMol | sampled by us with the `sbdd_csd` configuration of the [authors' code](https://github.com/pengxingang/PocketXMol) and weights |
+| TAGMol, PocketVE | our own methods |
+
+The Google Drive files state no licence. Their repositories are MIT (TargetDiff, AliDiff), CC BY-NC-SA
+(MolCRAFT, MolPilot), CC BY-NC (DecompDiff) or have none (BindDM, PAFlow). We redistribute all of
+the samples on Hugging Face, see below; please check with the original authors before using them
+for anything beyond benchmarking.
 
 Not yet included: Vina scores. DecompOpt from the review is left out: we found no released samples, and generating them takes thousands of GPU-hours.
 
