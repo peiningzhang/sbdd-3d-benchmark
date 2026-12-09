@@ -89,8 +89,8 @@ largest native ligand (57 heavy atoms) ran out of GPU memory and was sampled wit
 We also sampled AutoFragDiff, with [the authors' code](https://github.com/keiserlab/autofragdiff)
 (commit `84f0885`) and [released weights](https://drive.google.com/drive/folders/1DQwIfibHIoFPGJP6aHBGiYRp87bCZFA0):
 100 attempts per pocket on 10 Å pockets, seeded by pocket index, with a copy of
-`sample_crossdock_mols.py` fixed to run (broken imports removed). Five large pockets did not fit
-in one batch of 100 and were sampled in smaller batches.
+`sample_crossdock_mols.py` fixed to run. Five large pockets did not fit in one batch of 100 and
+were sampled in smaller batches. The scripts for both models are in [`sampling/`](sampling/).
 
 Where the other sample sets came from, and the samples themselves, are still to be documented and
 released.
@@ -174,7 +174,7 @@ mkdir -p outputs/logs
 ```
 
 ```bash
-TEST_SET=data/test_set sbatch --array=0-11 scripts/evaluate_array.sbatch
+TEST_SET=data/test_set sbatch --array=0-$(( $(ls data/samples | wc -l) - 1 )) scripts/evaluate_array.sbatch
 ```
 
 Then collect the results and print the table:

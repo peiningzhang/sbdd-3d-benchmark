@@ -1,7 +1,7 @@
 #!/bin/bash
 # One array task per model folder under $SAMPLES. Submit from the repository root:
 #
-#   TEST_SET=/path/to/test_set sbatch --array=0-11 scripts/evaluate_array.sbatch
+#   TEST_SET=/path/to/test_set sbatch --array=0-<number of folders - 1> scripts/evaluate_array.sbatch
 #
 # Optional: PYTHON, GENBENCH3D_DIR, SAMPLES (default data/samples), OUT (default outputs).
 # Resubmitting the same array resumes unfinished pockets.
