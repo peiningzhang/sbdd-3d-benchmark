@@ -14,31 +14,32 @@ They are not a reproduction of Table 2 of the review and differ from it, for the
 
 ## Results
 
-Sorted by relaxed Validity3D. Strain is in kcal/mol. Pairs read *as generated / after relaxation*.
+Sorted by relaxed Validity3D. Strain is in kcal/mol. Pairs read *as generated / after relaxation*;
+the second Validity3D column, against another reference, is as generated only.
 
-| Model | Pockets | Molecules | Validity3D (%) | Strain | Clash-free (%) | Relaxation succeeded (%) | QED | SA | Diversity |
-|---|---|---|---|---|---|---|---|---|---|
-| AR | 97 | 9295 | 3.4 / 73.7 | 360.5 / 14.8 | 96.2 / 99.3 | 99.9 | 0.512 | 4.36 | 0.871 |
-| MolJO | 100 | 9734 | 9.9 / 71.1 | 107.3 / 11.4 | 97.7 / 98.1 | 98.6 | 0.559 | 2.97 | 0.891 |
-| SeFMol | 100 | 9829 | 3.7 / 68.9 | 1473.1 / 20.3 | 96.7 / 98.1 | 99.9 | 0.637 | 4.53 | 0.912 |
-| Pocket2Mol | 100 | 9831 | 2.3 / 68.8 | 162.3 / 7.4 | 82.5 / 99.2 | 100.0 | 0.577 | 3.19 | 0.897 |
-| PocketVE | 100 | 9455 | 6.9 / 64.2 | 131.8 / 16.1 | 96.9 / 99.5 | 99.9 | 0.630 | 3.48 | 0.899 |
-| PMDM | 100 | 9924 | 25.1 / 63.1 | 127.8 / 22.2 | 62.8 / 89.1 | 99.0 | 0.566 | 4.47 | 0.925 |
-| TAGMol | 100 | 9203 | 3.6 / 62.7 | 491.6 / 23.9 | 96.1 / 97.6 | 99.8 | 0.558 | 4.89 | 0.916 |
-| AliDiff | 100 | 9232 | 2.3 / 59.6 | 1676.8 / 31.2 | 93.5 / 96.5 | 99.9 | 0.496 | 4.89 | 0.913 |
-| MolSnapper-100 | 100 | 10000 | 5.8 / 59.6 | 270.9 / 18.1 | 94.5 / 97.3 | 98.9 | 0.419 | 3.79 | 0.875 |
-| KGDiff | 100 | 8813 | 5.0 / 58.4 | 4166.1 / 30.1 | 99.2 / 98.0 | 99.8 | 0.507 | 5.15 | 0.919 |
-| IPDiff | 100 | 9010 | 3.7 / 58.2 | 1598.9 / 29.2 | 87.7 / 94.8 | 99.7 | 0.511 | 4.66 | 0.916 |
-| MolCRAFT | 100 | 9667 | 10.7 / 56.1 | 108.6 / 16.8 | 97.3 / 99.4 | 100.0 | 0.497 | 3.87 | 0.900 |
-| TargetDiff | 100 | 9036 | 3.4 / 55.8 | 375.5 / 27.5 | 87.6 / 95.9 | 99.8 | 0.475 | 4.76 | 0.914 |
-| BindDM | 100 | 9155 | 2.3 / 55.5 | 1906.7 / 28.9 | 89.4 / 94.9 | 99.9 | 0.501 | 4.76 | 0.918 |
-| MolSnapper | 73 | 7300 | 3.6 / 55.3 | 313.3 / 20.6 | 94.8 / 97.0 | 98.6 | 0.377 | 4.12 | 0.876 |
-| PocketXMol | 100 | 7561 | 3.1 / 54.9 | 93.1 / 12.2 | 97.3 / 98.5 | 98.7 | 0.518 | 2.91 | 0.877 |
-| DiffSBDD | 100 | 10000 | 2.1 / 50.2 | 522.1 / 31.8 | 70.7 / 87.3 | 99.5 | 0.467 | 4.83 | 0.919 |
-| PAFlow | 100 | 8113 | 1.9 / 49.5 | 3201.7 / 33.9 | 98.2 / 89.1 | 92.0 | 0.494 | 4.86 | 0.910 |
-| AutoFragDiff | 100 | 9545 | 2.9 / 49.0 | 366.1 / 33.4 | 68.8 / 90.1 | 99.5 | 0.454 | 4.49 | 0.917 |
-| ResGen | 99 | 9895 | 1.4 / 47.7 | 146.5 / 25.0 | 21.4 / 70.9 | 99.9 | 0.592 | 2.88 | 0.882 |
-| DecompDiff | 99 | 7196 | 1.1 / 44.4 | 348.1 / 31.2 | 79.8 / 92.7 | 94.8 | 0.432 | 4.59 | 0.905 |
+| Model | Pockets | Molecules | Validity3D (%) | Validity3D, CrossDocked ref. (%) | Strain | Clash-free (%) | Relaxation succeeded (%) | QED | SA | Diversity |
+|---|---|---|---|---|---|---|---|---|---|---|
+| AR | 97 | 9295 | 3.4 / 73.7 | 38.7 | 360.5 / 14.8 | 96.2 / 99.3 | 99.9 | 0.512 | 4.36 | 0.871 |
+| MolJO | 100 | 9734 | 9.9 / 71.1 | 77.5 | 107.3 / 11.4 | 97.7 / 98.1 | 98.6 | 0.559 | 2.97 | 0.891 |
+| SeFMol | 100 | 9829 | 3.7 / 68.9 | 60.5 | 1473.1 / 20.3 | 96.7 / 98.1 | 99.9 | 0.637 | 4.53 | 0.912 |
+| Pocket2Mol | 100 | 9831 | 2.3 / 68.8 | 37.8 | 162.3 / 7.4 | 82.5 / 99.2 | 100.0 | 0.577 | 3.19 | 0.897 |
+| PocketVE | 100 | 9455 | 6.9 / 64.2 | 79.5 | 131.8 / 16.1 | 96.9 / 99.5 | 99.9 | 0.630 | 3.48 | 0.899 |
+| PMDM | 100 | 9924 | 25.1 / 63.1 | 68.0 | 127.8 / 22.2 | 62.8 / 89.1 | 99.0 | 0.566 | 4.47 | 0.925 |
+| TAGMol | 100 | 9203 | 3.6 / 62.7 | 70.0 | 491.6 / 23.9 | 96.1 / 97.6 | 99.8 | 0.558 | 4.89 | 0.916 |
+| AliDiff | 100 | 9232 | 2.3 / 59.6 | 50.4 | 1676.8 / 31.2 | 93.5 / 96.5 | 99.9 | 0.496 | 4.89 | 0.913 |
+| MolSnapper-100 | 100 | 10000 | 5.8 / 59.6 | 50.7 | 270.9 / 18.1 | 94.5 / 97.3 | 98.9 | 0.419 | 3.79 | 0.875 |
+| KGDiff | 100 | 8813 | 5.0 / 58.4 | 55.2 | 4166.1 / 30.1 | 99.2 / 98.0 | 99.8 | 0.507 | 5.15 | 0.919 |
+| IPDiff | 100 | 9010 | 3.7 / 58.2 | 61.9 | 1598.9 / 29.2 | 87.7 / 94.8 | 99.7 | 0.511 | 4.66 | 0.916 |
+| MolCRAFT | 100 | 9667 | 10.7 / 56.1 | 90.1 | 108.6 / 16.8 | 97.3 / 99.4 | 100.0 | 0.497 | 3.87 | 0.900 |
+| TargetDiff | 100 | 9036 | 3.4 / 55.8 | 75.7 | 375.5 / 27.5 | 87.6 / 95.9 | 99.8 | 0.475 | 4.76 | 0.914 |
+| BindDM | 100 | 9155 | 2.3 / 55.5 | 58.4 | 1906.7 / 28.9 | 89.4 / 94.9 | 99.9 | 0.501 | 4.76 | 0.918 |
+| MolSnapper | 73 | 7300 | 3.6 / 55.3 | 48.6 | 313.3 / 20.6 | 94.8 / 97.0 | 98.6 | 0.377 | 4.12 | 0.876 |
+| PocketXMol | 100 | 7561 | 3.1 / 54.9 | 79.5 | 93.1 / 12.2 | 97.3 / 98.5 | 98.7 | 0.518 | 2.91 | 0.877 |
+| DiffSBDD | 100 | 10000 | 2.1 / 50.2 | 47.2 | 522.1 / 31.8 | 70.7 / 87.3 | 99.5 | 0.467 | 4.83 | 0.919 |
+| PAFlow | 100 | 8113 | 1.9 / 49.5 | 38.2 | 3201.7 / 33.9 | 98.2 / 89.1 | 92.0 | 0.494 | 4.86 | 0.910 |
+| AutoFragDiff | 100 | 9545 | 2.9 / 49.0 | 49.4 | 366.1 / 33.4 | 68.8 / 90.1 | 99.5 | 0.454 | 4.49 | 0.917 |
+| ResGen | 99 | 9895 | 1.4 / 47.7 | 39.5 | 146.5 / 25.0 | 21.4 / 70.9 | 99.9 | 0.592 | 2.88 | 0.882 |
+| DecompDiff | 99 | 7196 | 1.1 / 44.4 | 71.9 | 348.1 / 31.2 | 79.8 / 92.7 | 94.8 | 0.432 | 4.59 | 0.905 |
 
 The generated molecules and their relaxed conformers (all models in the table) are in the
 Hugging Face dataset [peiningzhang/sbdd-3d-benchmark](https://huggingface.co/datasets/peiningzhang/sbdd-3d-benchmark).
@@ -46,6 +47,14 @@ Hugging Face dataset [peiningzhang/sbdd-3d-benchmark](https://huggingface.co/dat
 Full values are in [`results/summary.csv`](results/summary.csv) and
 [`results/per_pocket/`](results/per_pocket/). Read the table with these in mind:
 
+- **The CrossDocked-reference column** is Validity3D of the molecules as generated, against bond and
+  angle distributions fitted on the 100,000 CrossDocked training ligands that GenBench3D
+  distributes. That reference is read without hydrogens while the molecules are scored with
+  them, so a bond or angle whose pattern includes a hydrogen neighbour has no reference and
+  passes (76 to 90% of bonds in a 20-pocket test). It checks much less than the LigBoundConf
+  reference: compare models within one column, never across the two. Only coinciding heavy
+  atoms invalidate a molecule in this column. Per-pocket values, also after relaxation, are in
+  [`results/per_pocket_crossdocked/`](results/per_pocket_crossdocked/).
 - **Sample sets differ in how they were filtered.** PocketXMol's set has 10,000 records, of which
   7,561 are readable, connected molecules. AutoFragDiff's has 9,911 records and 9,545 such
   molecules. The other sets contain only, or almost only, such molecules already, so their failed
@@ -202,7 +211,7 @@ NumPy 1.26.0. To use a GenBench3D checkout elsewhere, set `GENBENCH3D_DIR`.
 
 ## Data
 
-Neither is redistributed here.
+None of these is redistributed here.
 
 - **LigBoundConf, minimized** (`S2_LigBoundConf_minimized.sdf`, CC BY-NC 4.0):
   [supplement](https://pubs.acs.org/doi/suppl/10.1021/acs.jcim.0c01197/suppl_file/ci0c01197_si_002.zip)
@@ -211,6 +220,10 @@ Neither is redistributed here.
 - **CrossDocked2020 test set**: the `test_set` folder distributed with
   [TargetDiff](https://github.com/guanjq/targetdiff), with the receptor and reference ligand of
   each pocket.
+- **CrossDocked training ligands** (second reference only): `genbench3D/crossdocked_ligands_train.sdf`
+  in `genbench3D_data.zip` of the
+  [GenBench3D data release](https://figshare.com/articles/dataset/26139496).
+  SHA-256 `811da850dafbbccebd5204bbe76b4cb48bf275fa5681b3d8b02f31f9613a7cc0`.
 
 ## Usage
 
@@ -228,6 +241,21 @@ python scripts/evaluate.py --samples data/samples/MyModel --test-set data/test_s
 
 The output folder holds `per_pocket.csv`, `summary.csv` and the relaxed conformers. A rerun with
 the same `--out` skips finished pockets, so use a new folder when the samples change.
+
+To add the CrossDocked-reference Validity3D, fit that reference once and rescore the evaluated
+folder. Nothing is relaxed again. Fitting it took 78 minutes on a cluster node and writes
+about 1 GB.
+
+```bash
+python scripts/build_reference.py --reference crossdocked_train \
+    --sdf data/crossdocked_ligands_train.sdf --cache reference_cache_crossdocked
+```
+
+```bash
+python scripts/rescore_validity.py --samples data/samples/MyModel --evaluated outputs/MyModel \
+    --reference crossdocked_train --cache reference_cache_crossdocked \
+    --out outputs/crossdocked_train/MyModel
+```
 
 On a Slurm cluster, evaluate every folder under `data/samples/` with one array task each:
 

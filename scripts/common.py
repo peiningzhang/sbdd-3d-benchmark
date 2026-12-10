@@ -8,9 +8,16 @@ TEST_LIGANDS = ROOT / "config/crossdocked_test_ligands.txt"
 
 GENBENCH3D_COMMIT = "0926bc6614509aa10ccf6f69da0405d4be6af6b3"
 LIGBOUNDCONF_SHA256 = "15e8e4635525f3d9452292e86995d28f6c24eb50baad661eb4c2665274d00fe2"
+# genbench3D/crossdocked_ligands_train.sdf in https://figshare.com/articles/dataset/26139496
+CROSSDOCKED_TRAIN_SHA256 = "811da850dafbbccebd5204bbe76b4cb48bf275fa5681b3d8b02f31f9613a7cc0"
 
 # GenBench3D defaults at the commit above.
 REFERENCE_NAME = "ligboundconf"
+# The second reference reads its SDF without hydrogens, as GenBench3D's CrossDocked loader does.
+REFERENCES = {
+    "ligboundconf": dict(sha256=LIGBOUNDCONF_SHA256, source={}),
+    "crossdocked_train": dict(sha256=CROSSDOCKED_TRAIN_SHA256, source=dict(removeHs=True)),
+}
 REFERENCE_SETTINGS = dict(minimum_pattern_values=50, use_generalized_patterns=False)
 VALIDITY3D = dict(q_value_threshold=0.001, steric_clash_safety_ratio=0.75,
                   maximum_ring_plane_distance=0.1, include_torsions=False,
@@ -45,6 +52,6 @@ def read_pockets():
     return pockets
 
 
-def reference_files(cache_dir):
-    return [Path(cache_dir) / f"{REFERENCE_NAME}_geometry_{kind}.p"
+def reference_files(cache_dir, name=REFERENCE_NAME):
+    return [Path(cache_dir) / f"{name}_geometry_{kind}.p"
             for kind in ("values", "kernel_densities")]
