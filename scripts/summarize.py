@@ -10,12 +10,14 @@ from common import ROOT
 COLUMNS = [("Pockets", "pockets", "{:.0f}"), ("Molecules", "tested", "{:.0f}"),
            ("Validity3D raw / relaxed (%)", "valid3d", "{:.1f}"),
            ("Validity3D, CrossDocked reference, as generated (%)", "valid3d_crossdocked", "{:.1f}"),
+           ("Vina score raw / relaxed", "vina_score", "{:.2f}"),
+           ("Vina min raw / relaxed", "vina_min", "{:.2f}"),
            ("Strain raw / relaxed", "strain", "{:.1f}"),
            ("Clash-free raw / relaxed (%)", "clash_free", "{:.1f}"),
            ("Relaxation succeeded (%)", "relax_ok", "{:.1f}"),
            ("QED", "qed", "{:.3f}"), ("SA", "sa", "{:.2f}"), ("Diversity", "diversity", "{:.3f}")]
 PERCENT = {"valid3d", "valid3d_crossdocked", "clash_free", "relax_ok"}
-PAIRED = {"valid3d", "strain", "clash_free"}
+PAIRED = {"valid3d", "vina_score", "vina_min", "strain", "clash_free"}
 
 
 def cell(row, name, fmt):
@@ -50,7 +52,16 @@ def main():
             (args.results / "per_pocket_crossdocked").mkdir(exist_ok=True)
             shutil.copy(other / "per_pocket.csv",
                         args.results / "per_pocket_crossdocked" / f"{model}.csv")
-        rows.append({"model": model, **row, **extra})
+        # Written by vina_score.py.
+        vina = args.outputs / "vina" / model
+        scores = dict.fromkeys(("vina_score", "vina_score_relaxed", "vina_min", "vina_min_relaxed"), "")
+        if (vina / "summary.csv").is_file():
+            with (vina / "summary.csv").open() as handle:
+                found = next(csv.DictReader(handle))
+            scores = {name: found[name] for name in scores}
+            (args.results / "per_pocket_vina").mkdir(exist_ok=True)
+            shutil.copy(vina / "per_pocket.csv", args.results / "per_pocket_vina" / f"{model}.csv")
+        rows.append({"model": model, **row, **extra, **scores})
     if not rows:
         parser.error(f"no */summary.csv under {args.outputs}")
     rows.sort(key=lambda r: -float(r["valid3d_relaxed"] or 0))
