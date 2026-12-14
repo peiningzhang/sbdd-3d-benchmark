@@ -41,7 +41,7 @@ the second Validity3D column, against another reference, is as generated only.
 | ResGen | 99 | 9895 | 1.4 / 47.7 | 39.5 | 8.32 / -1.50 | -4.49 / -5.30 | 146.5 / 25.0 | 21.4 / 70.9 | 99.9 | 0.592 | 2.88 | 0.882 |
 | DecompDiff | 99 | 7196 | 1.1 / 44.4 | 71.9 | -5.68 / -4.97 | -7.05 / -6.87 | 348.1 / 31.2 | 79.8 / 92.7 | 94.8 | 0.432 | 4.59 | 0.905 |
 
-The generated molecules and their relaxed conformers (all models in the table) are in the
+The generated molecules, their relaxed conformers and their per-molecule Vina scores (all models in the table) are in the
 Hugging Face dataset [peiningzhang/sbdd-3d-benchmark](https://huggingface.co/datasets/peiningzhang/sbdd-3d-benchmark).
 
 Full values are in [`results/summary.csv`](results/summary.csv) and
@@ -205,7 +205,8 @@ Each table entry is the mean of the per-pocket values over pockets.
   TargetDiff's own molecules for pocket 0 our scores equal the ones it released (median difference
   0.00, correlation 0.99999 for the score; 0.03 and 0.9995 after optimization). Relaxed poses are
   scored the same way, with the hydrogens from the relaxation. Each model's value is the mean over
-  pockets of the per-pocket median; per-molecule values are in `outputs/vina/` when you run it.
+  pockets of the per-pocket median; the per-molecule values are in the `vina/` folder of the
+  Hugging Face dataset.
 - **Reference.** Minimized LigBoundConf with hydrogens, GenBench3D's defaults: patterns need at
   least 50 reference values, q-value threshold 0.001, torsions and hydrogen geometry excluded.
 - **A limit of Validity3D here.** LigBoundConf is small, so roughly half of the bonds in generated
